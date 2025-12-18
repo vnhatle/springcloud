@@ -1,0 +1,7 @@
+spring:
+  cloud:
+    consul:
+      port: 8501
+
+server:
+  port: 8090

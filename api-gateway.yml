@@ -1,0 +1,18 @@
+spring:
+  cloud:
+    consul:
+      port: 8500
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: productModule
+              uri: lb://ProductService
+              predicates:
+                - Path=/product/**
+            - id: stockModule
+              uri: lb://StockService
+              predicates:
+                  - Path=/stock/**
+  server:
+    port: 8080
